@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Noor Healing Studio | Divine Energy Healing</title>
+  <!-- TailwindCSS + Font Awesome + Google Fonts -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Inter', sans-serif;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #f0fdfa;
+    }
+    /* custom animations & glow */
+    .glow-hover:hover {
+      box-shadow: 0 0 12px rgba(15, 118, 110, 0.5);
+      transition: all 0.3s ease;
+      transform: translateY(-2px);
+    }
+    .card-glow {
+      transition: all 0.25s ease;
+    }
+    .card-glow:hover {
+      box-shadow: 0 20px 25px -12px rgba(15, 118, 110, 0.2), 0 0 0 2px rgba(15, 118, 110, 0.3);
+      transform: translateY(-4px);
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .floating {
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0px); }
+    }
+    .wave-animation {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .wave-animation span {
+      width: 4px;
+      height: 16px;
+      background: #0f766e;
+      border-radius: 4px;
+      animation: wave 1s infinite ease-in-out;
+    }
+    .wave-animation span:nth-child(2) { animation-delay: 0.2s; height: 24px; }
+    .wave-animation span:nth-child(3) { animation-delay: 0.4s; height: 20px; }
+    .wave-animation span:nth-child(4) { animation-delay: 0.6s; height: 28px; }
+    .wave-animation span:nth-child(5) { animation-delay: 0.8s; height: 14px; }
+    @keyframes wave {
+      0%, 100% { transform: scaleY(0.5); opacity: 0.6; }
+      50% { transform: scaleY(1.2); opacity: 1; }
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+    }
+    .faq-answer.open {
+      max-height: 300px;
+    }
+    /* custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #ccfbf1; }
+    ::-webkit-scrollbar-thumb { background: #0f766e; border-radius: 10px; }
+    .btn-outline {
+      border: 2px solid #0f766e;
+      color: #0f766e;
+      background: transparent;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      box-shadow: 0 0 12px rgba(15, 118, 110, 0.5);
+      background: rgba(15, 118, 110, 0.05);
+      transform: scale(1.01);
+    }
+    .btn-primary {
+      background: #0f766e;
+      color: white;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-primary:hover {
+      background: #0d5c56;
+      box-shadow: 0 10px 20px -5px rgba(15, 118, 110, 0.4);
+      transform: translateY(-2px);
+    }
+    .booking-sidebar {
+      transition: all 0.3s;
+    }
+    @media (max-width: 1023px) {
+      .mobile-drawer {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ========== STICKY HEADER ========== -->
+  <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-lg shadow-sm border-b border-teal-100">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 py-3 flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <i class="fas fa-feather-alt text-3xl text-teal-700 floating"></i>
+        <span class="text-2xl font-bold tracking-tight text-teal-800">Noor Healing<span class="text-teal-500"> Studio</span></span>
+      </div>
+      <nav class="hidden md:flex space-x-7 text-gray-700 font-medium">
+        <a href="#home" class="hover:text-teal-700 transition">Home</a>
+        <a href="#services" class="hover:text-teal-700 transition">Services</a>
+        <a href="#about" class="hover:text-teal-700 transition">About</a>
+        <a href="#testimonials" class="hover:text-teal-700 transition">Stories</a>
+        <a href="#faq" class="hover:text-teal-700 transition">FAQ</a>
+      </nav>
+      <button class="btn-primary px-5 py-2 rounded-full text-sm font-semibold shadow-md" id="bookNowHeaderBtn">Book Session <i class="fas fa-calendar-alt ml-1"></i></button>
+    </div>
+  </header>
+
+  <!-- MAIN FLEX LAYOUT: CONTENT + SIDEBAR (DESKTOP) -->
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 py-6 lg:flex lg:gap-8">
+    <!-- MAIN CONTENT (all sections) -->
+    <main class="flex-1 space-y-20 pb-16">
+      
+      <!-- 1. HERO SECTION -->
+      <section id="home" class="fade-up rounded-3xl relative overflow-hidden p-8 md:p-12 bg-gradient-to-br from-teal-50/80 to-emerald-50/60 shadow-xl" style="background-image: radial-gradient(circle at 10% 30%, rgba(15,118,110,0.08) 2%, transparent 2.5%); background-size: 28px 28px;">
+        <div class="relative z-2 text-center md:text-left md:flex md:justify-between items-center">
+          <div class="md:w-2/3">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-teal-800 leading-tight">Healing Your Mind, Body & Soul <span class="text-teal-600">Through Divine Energy</span></h1>
+            <p class="text-gray-700 text-lg mt-4 max-w-xl">Experience deep healing through energy alignment and divine connection. Our methods combine spiritual wisdom with modern understanding to restore balance, peace, and clarity in your life.</p>
+            <div class="flex flex-wrap gap-4 mt-8">
+              <button class="btn-primary px-8 py-3 rounded-full text-lg font-semibold" id="heroCtaBtn">Start Healing Journey <i class="fas fa-arrow-right ml-2"></i></button>
+              <button class="btn-outline px-6 py-3 rounded-full font-semibold" id="exploreServicesBtn">Explore Services</button>
+            </div>
+          </div>
+          <div class="hidden md:block floating">
+            <i class="fas fa-spa text-8xl text-teal-300/60"></i>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. TRUST BAR (animated) -->
+      <div class="bg-teal-700/5 backdrop-blur-sm rounded-2xl py-5 overflow-hidden border border-teal-100">
+        <div class="flex flex-wrap justify-center gap-8 md:gap-16 text-center animate-pulse">
+          <div><i class="fas fa-user-check text-teal-600 text-2xl"></i><p class="font-bold text-teal-800">1000+ Healed Clients</p></div>
+          <div><i class="fas fa-lock text-teal-600 text-2xl"></i><p class="font-bold text-teal-800">100% Confidential</p></div>
+          <div><i class="fas fa-brain text-teal-600 text-2xl"></i><p class="font-bold text-teal-800">Spiritual + Scientific</p></div>
+          <div><i class="fas fa-globe-asia text-teal-600 text-2xl"></i><p class="font-bold text-teal-800">Global Clients</p></div>
+        </div>
+      </div>
+
+      <!-- 3. CATEGORY FILTERS + 4. SERVICES GRID (with filter) -->
+      <section id="services">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl md:text-4xl font-bold text-teal-800">Sacred Healing Services</h2>
+          <div class="flex flex-wrap justify-center gap-3 mt-6">
+            <button data-filter="all" class="filter-btn active-filter px-5 py-2 rounded-full bg-teal-700 text-white">All</button>
+            <button data-filter="Healing" class="filter-btn px-5 py-2 rounded-full border border-teal-600 text-teal-700">Healing</button>
+            <button data-filter="Digital" class="filter-btn px-5 py-2 rounded-full border border-teal-600 text-teal-700">Digital</button>
+            <button data-filter="Membership" class="filter-btn px-5 py-2 rounded-full border border-teal-600 text-teal-700">Membership</button>
+            <button data-filter="Course" class="filter-btn px-5 py-2 rounded-full border border-teal-600 text-teal-700">Course</button>
+          </div>
+        </div>
+        <div id="servicesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+      </section>
+
+      <!-- 5. LIMITED OFFER + COUNTDOWN -->
+      <section class="bg-gradient-to-r from-amber-50 to-teal-50 rounded-3xl p-6 md:p-8 text-center shadow-lg border border-teal-200">
+        <i class="fas fa-clock text-teal-600 text-3xl"></i>
+        <h3 class="text-2xl font-bold mt-2">Limited Offer: 40% OFF Remote Healing Session</h3>
+        <p class="text-gray-600">Use code NOOR40 — ends in:</p>
+        <div id="countdownTimer" class="flex justify-center gap-5 text-3xl font-mono font-bold text-teal-700 my-4"></div>
+        <button class="btn-primary px-8 py-2 rounded-full" id="limitedOfferBtn">Claim Discount <i class="fas fa-gift"></i></button>
+      </section>
+
+      <!-- 6. ABOUT HEALER -->
+      <section id="about" class="bg-white rounded-3xl p-8 shadow-md fade-up">
+        <div class="flex flex-col md:flex-row gap-8 items-center">
+          <div class="w-32 h-32 rounded-full bg-teal-100 flex items-center justify-center"><i class="fas fa-user-circle text-7xl text-teal-600"></i></div>
+          <div><h3 class="text-2xl font-bold text-teal-800">Samda Healing Master</h3><p class="italic text-teal-600">Certified Energy Healer & Spiritual Guide</p><p class="mt-3 text-gray-700">As a certified energy healer, I have helped hundreds of individuals release emotional blockages, reduce stress, and reconnect with inner peace using powerful yet simple healing techniques.</p></div>
+        </div>
+      </section>
+
+      <!-- 7. WHY CHOOSE US (3 cards) -->
+      <section class="grid md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-2xl text-center shadow card-glow"><i class="fas fa-calendar-alt text-4xl text-teal-600 mb-3"></i><h4 class="font-bold text-xl">10+ Years Experience</h4><p>Deep expertise in energy healing & Islamic spirituality.</p></div>
+        <div class="bg-white p-6 rounded-2xl text-center shadow card-glow"><i class="fas fa-users text-4xl text-teal-600 mb-3"></i><h4 class="font-bold text-xl">1000+ Clients</h4><p>Global community trusting Noor Healing.</p></div>
+        <div class="bg-white p-6 rounded-2xl text-center shadow card-glow"><i class="fas fa-feather-alt text-4xl text-teal-600 mb-3"></i><h4 class="font-bold text-xl">Spiritual + Energy Science</h4><p>Holistic integration of modern & divine wisdom.</p></div>
+      </section>
+
+      <!-- 8. HEALING PROCESS -->
+      <section class="bg-teal-50/50 p-8 rounded-3xl"><h3 class="text-2xl font-bold text-center text-teal-800 mb-8">How Healing Works</h3><div class="grid md:grid-cols-4 gap-5 text-center"><div><div class="bg-teal-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto">1</div><p class="font-semibold mt-2">Intention & Connection</p></div><div><div class="bg-teal-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto">2</div><p class="font-semibold mt-2">Energy Scanning</p></div><div><div class="bg-teal-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto">3</div><p class="font-semibold mt-2">Blockage Release</p></div><div><div class="bg-teal-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto">4</div><p class="font-semibold mt-2">Integration & Peace</p></div></div></section>
+
+      <!-- 9. AUDIO HEALING PREVIEW + wave animation -->
+      <section><h3 class="text-2xl font-bold text-teal-800 mb-4 text-center">🌿 Audio Healing Preview</h3><div class="grid md:grid-cols-2 gap-6"><div class="bg-white p-5 rounded-2xl shadow"><div class="flex items-center gap-3"><i class="fas fa-head-side-vrbn text-teal-600 text-2xl"></i><span>Healing Rain Meditation</span><div class="wave-animation ml-auto"><span></span><span></span><span></span><span></span><span></span></div></div><audio controls class="w-full mt-2" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio><p class="text-xs text-gray-500 mt-1">*sample audio for calm</p></div><div class="bg-white p-5 rounded-2xl shadow"><div class="flex items-center gap-3"><i class="fas fa-mosque text-teal-600 text-2xl"></i><span>Quranic Recitation (Ruqyah)</span><div class="wave-animation ml-auto"><span></span><span></span><span></span><span></span><span></span></div></div><audio controls class="w-full mt-2" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"></audio></div></div></section>
+
+      <!-- 10. TESTIMONIALS -->
+      <section id="testimonials" class="bg-white rounded-2xl p-6 shadow"><h3 class="text-2xl font-bold text-teal-800 text-center">Heartfelt Healing Stories</h3><div class="grid md:grid-cols-3 gap-6 mt-6"><div class="italic border-l-4 border-teal-400 pl-4">“After years of anxiety, one session shifted my energy completely. Truly divine.” — Aisha</div><div class="italic border-l-4 border-teal-400 pl-4">“Islamic healing audios brought me peace & clarity. Highly recommend Noor.” — Hassan</div><div class="italic border-l-4 border-teal-400 pl-4">“The remote session felt like real presence. I’m healed from within.” — Sara</div></div></section>
+
+      <!-- 11. YOUTUBE SECTION -->
+      <section><h3 class="text-2xl font-bold text-teal-800 text-center">Guided Healing Wisdom</h3><div class="grid md:grid-cols-2 gap-5 mt-5"><iframe class="w-full aspect-video rounded-xl" src="https://www.youtube.com/embed/6p_yaNFSY9E?si=GXQtC3sS9R2J5QjK" title="Healing"></iframe><iframe class="w-full aspect-video rounded-xl" src="https://www.youtube.com/embed/TcMBFSGVi1c?si=o5y_bW37m-H4Aqt2" title="Energy"></iframe></div></section>
+
+      <!-- 12. FAQ ACCORDION -->
+      <section id="faq" class="bg-white p-6 rounded-2xl"><h3 class="text-2xl font-bold text-teal-800 text-center">Sacred Guidance — FAQ</h3><div class="mt-6 space-y-3" id="faqContainer"><div class="border-b"><button class="faq-question w-full text-left py-3 font-semibold flex justify-between">Is remote healing effective?<i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600">Yes, energy transcends distance. Hundreds have felt transformation remotely.</div></div><div class="border-b"><button class="faq-question w-full text-left py-3 font-semibold flex justify-between">Does it align with Islamic teachings?<i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600">Absolutely. Our Islamic spiritual healing uses Quranic principles & Ruqyah.</div></div><div class="border-b"><button class="faq-question w-full text-left py-3 font-semibold flex justify-between">How soon can I book?<i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600">Within 24 hours after booking via WhatsApp confirmation.</div></div><div class="border-b"><button class="faq-question w-full text-left py-3 font-semibold flex justify-between">What if I need more sessions?<i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600">You can subscribe to distance healing or book separate sessions.</div></div><div class="border-b"><button class="faq-question w-full text-left py-3 font-semibold flex justify-between">Are digital products downloadable?<i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600">Yes, after purchase you receive instant access links.</div></div><div class="border-b"><button class="faq-question w-full text-left py-3 font-semibold flex justify-between">Is it confidential?<i class="fas fa-chevron-down"></i></button><div class="faq-answer text-gray-600">100% private. Your data is never shared.</div></div></div></section>
+
+      <!-- 13. FINAL CTA + WhatsApp -->
+      <section class="bg-teal-700 text-white p-8 rounded-3xl text-center"><h3 class="text-3xl font-bold">Ready for Divine Transformation?</h3><p class="mt-2">Begin your healing journey today with a personalized session.</p><button id="finalWhatsappCta" class="mt-6 bg-white text-teal-800 px-8 py-3 rounded-full font-bold shadow-lg hover:bg-teal-50 transition"><i class="fab fa-whatsapp mr-2"></i> Book Healing Now</button></section>
+
+      <!-- 14. FOOTER -->
+      <footer class="border-t pt-10 text-gray-600"><div class="grid md:grid-cols-3 gap-6"><div><i class="fas fa-feather-alt text-teal-600 text-2xl"></i><p class="mt-2">Helping you heal, grow, and transform through energy, intention, and divine guidance.</p></div><div><h4 class="font-bold">Contact</h4><p><i class="fab fa-whatsapp text-teal-600"></i> +923140607452</p><p><i class="fas fa-envelope"></i> noor@healingstudio.com</p></div><div><h4 class="font-bold">Follow Light</h4><div class="flex gap-4 text-2xl text-teal-600"><i class="fab fa-instagram"></i><i class="fab fa-youtube"></i><i class="fab fa-facebook"></i></div></div></div><div class="text-center mt-8 text-sm">© Noor Healing Studio — Divine Energy Healing</div></footer>
+    </main>
+
+    <!-- SIDEBAR (BOOKING LIST) DESKTOP + MOBILE DRAWER TRIGGER -->
+    <aside class="lg:w-80 w-full mt-8 lg:mt-0 lg:sticky lg:top-24 h-fit">
+      <div class="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl p-5 border border-teal-100 booking-sidebar">
+        <h3 class="font-bold text-xl flex gap-2"><i class="fas fa-list-ul text-teal-600"></i> Healing Booking List</h3>
+        <div id="bookingListItems" class="mt-3 space-y-2 max-h-96 overflow-y-auto"></div>
+        <div class="border-t mt-3 pt-3 flex justify-between font-bold"><span>Total:</span><span id="bookingTotal">$0</span></div>
+        <button id="proceedToBookingBtn" class="btn-primary w-full mt-4 py-2 rounded-full">Proceed to Booking <i class="fas fa-arrow-right"></i></button>
+        <p class="text-xs text-center text-gray-400 mt-2">Add services via "Add to Booking"</p>
+      </div>
+      <!-- AI Affirmation mini widget -->
+      <div class="mt-6 bg-teal-50 rounded-xl p-4 text-center"><i class="fas fa-robot text-teal-600 text-2xl"></i><p class="font-semibold">✨ AI Affirmation Generator</p><p id="affirmationText" class="text-sm italic my-2">I am surrounded by divine light and healing energy.</p><button id="generateAffirmationBtn" class="btn-outline text-sm px-4 py-1 rounded-full">Generate New</button></div>
+    </aside>
+  </div>
+
+  <!-- AI CHATBOT FLOATING BUTTON -->
+  <div id="chatbotWidget" class="fixed bottom-6 right-6 z-50"><button id="openChatBtn" class="bg-teal-700 text-white p-4 rounded-full shadow-xl hover:bg-teal-800"><i class="fas fa-comment-dots text-2xl"></i></button></div>
+  <div id="chatModal" class="fixed bottom-24 right-6 w-80 bg-white rounded-2xl shadow-2xl hidden flex-col z-50 border"><div class="bg-teal-700 text-white p-3 rounded-t-2xl flex justify-between"><span>Noor AI Assistant</span><button id="closeChatBtn"><i class="fas fa-times"></i></button></div><div id="chatMessages" class="h-64 overflow-y-auto p-3 space-y-2 text-sm"></div><div class="p-2 flex gap-2"><input type="text" id="chatInput" placeholder="Ask about healing..." class="flex-1 border rounded-full px-3 py-1"><button id="sendChatBtn" class="bg-teal-600 text-white px-3 rounded-full">Send</button></div></div>
+
+  <!-- BOOKING MODAL & SERVICE MODAL (HIDDEN) -->
+  <div id="bookingModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 hidden"><div class="bg-white max-w-md w-full p-6 rounded-2xl"><h3 class="text-xl font-bold">Complete Healing Booking</h3><input id="bookingName" placeholder="Full Name" class="w-full border p-2 rounded mt-3"><input id="bookingWhatsapp" placeholder="WhatsApp Number" class="w-full border p-2 rounded mt-2"><textarea id="bookingIssue" placeholder="Your issue / problem" rows="2" class="w-full border p-2 rounded mt-2"></textarea><input id="bookingTime" placeholder="Preferred Time (e.g., Evening)" class="w-full border p-2 rounded mt-2"><div class="flex gap-3 mt-4"><button id="submitBookingBtn" class="btn-primary flex-1 py-2">Send via WhatsApp</button><button id="closeBookingModal" class="btn-outline flex-1">Cancel</button></div></div></div>
+  <div id="serviceModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 hidden"><div class="bg-white max-w-md w-full p-6 rounded-2xl" id="serviceModalContent"><h3 id="modalTitle" class="text-2xl font-bold"></h3><p id="modalPrice" class="text-teal-600 font-bold"></p><p id="modalDesc" class="mt-2"></p><p id="modalBenefits" class="text-sm mt-2 italic"></p><div class="flex gap-3 mt-5"><button id="modalAddToBooking" class="btn-outline flex-1 py-2">Add to Booking</button><button id="modalBookNow" class="btn-primary flex-1 py-2">Book Now</button><button id="closeServiceModal" class="text-gray-500">Cancel</button></div></div></div>
+
+  <script>
+    // ----- SERVICES DATA -----
+    const services = [
+      { id:1, name:"Remote Healing Session", price:30, category:"Healing", desc:"Live energy healing via WhatsApp call, real-time energy transmission", benefits:"Deep relaxation, chakra alignment, personalized healing" },
+      { id:2, name:"Distance Healing Subscription", price:20, category:"Membership", desc:"Weekly healing remotely for sustained balance", benefits:"Ongoing support, monthly energy tune-ups" },
+      { id:3, name:"Healing Audio Pack", price:15, category:"Digital", desc:"Stress, sleep, anxiety audios", benefits:"Instant download, guided meditations" },
+      { id:4, name:"Personalized Healing Report", price:25, category:"Digital", desc:"Energy analysis + guidance (AI supported)", benefits:"Personal roadmap for healing" },
+      { id:5, name:"Islamic Healing Audio", price:10, category:"Healing", desc:"Quranic healing recitations & Ruqyah", benefits:"Spiritual protection, inner peace" },
+      { id:6, name:"Confidence Boost Session", price:20, category:"Healing", desc:"Self-belief & energy alignment", benefits:"Remove self-doubt, ignite inner power" },
+      { id:7, name:"Negative Energy Cleanse", price:35, category:"Healing", desc:"Deep energy detox, aura purification", benefits:"Clarity, lightness, refreshed spirit" },
+      { id:8, name:"Healing Course (Urdu)", price:49, category:"Course", desc:"Learn energy healing techniques in Urdu", benefits:"Certificate, lifetime access" },
+      { id:9, name:"Kids Healing Audio", price:12, category:"Digital", desc:"Anxiety relief for children", benefits:"Soothing frequencies, safe for kids" },
+      { id:10, name:"Healing Affirmation Generator", price:5, category:"Digital", desc:"Personalized affirmations (AI tool)", benefits:"Daily positive mindset" }
+    ];
+
+    let bookingList = JSON.parse(localStorage.getItem('noorBooking')) || [];
+    let currentFilter = "all";
+    let activeService = null;
+
+    function saveBooking() { localStorage.setItem('noorBooking', JSON.stringify(bookingList)); renderBookingSidebar(); }
+    function renderBookingSidebar() {
+      const container = document.getElementById('bookingListItems');
+      let total = 0;
+      container.innerHTML = '';
+      bookingList.forEach((item, idx) => {
+        total += item.price;
+        const div = document.createElement('div'); div.className = 'flex justify-between items-center text-sm border-b pb-1';
+        div.innerHTML = `<span>${item.name} <span class="text-teal-600">$${item.price}</span></span><button data-idx="${idx}" class="removeBookingBtn text-red-500"><i class="fas fa-trash-alt"></i></button>`;
+        container.appendChild(div);
+      });
+      document.getElementById('bookingTotal').innerText = `$${total}`;
+      document.querySelectorAll('.removeBookingBtn').forEach(btn => btn.addEventListener('click', (e) => { const idx = btn.dataset.idx; bookingList.splice(idx,1); saveBooking(); }));
+    }
+    function addToBooking(service) { bookingList.push({ id: service.id, name: service.name, price: service.price }); saveBooking(); }
+    
+    function renderServices() {
+      const grid = document.getElementById('servicesGrid');
+      const filtered = currentFilter === 'all' ? services : services.filter(s => {
+        if (currentFilter === 'Healing') return s.category === 'Healing';
+        if (currentFilter === 'Digital') return s.category === 'Digital';
+        if (currentFilter === 'Membership') return s.category === 'Membership';
+        if (currentFilter === 'Course') return s.category === 'Course';
+        return true;
+      });
+      grid.innerHTML = filtered.map(s => `<div class="bg-white p-5 rounded-2xl shadow-md card-glow transition flex flex-col"><div class="flex justify-between"><h3 class="font-bold text-xl">${s.name}</h3><span class="bg-teal-100 px-2 py-1 rounded text-sm">$${s.price}</span></div><p class="text-gray-500 text-sm mt-1">${s.desc}</p><div class="mt-4 flex gap-2"><button class="btn-outline text-sm px-3 py-1 rounded-full viewService" data-id="${s.id}">Quick View</button><button class="btn-primary text-sm px-3 py-1 rounded-full addServiceBooking" data-id="${s.id}">Add to Booking</button></div></div>`).join('');
+      document.querySelectorAll('.viewService').forEach(btn => btn.addEventListener('click', (e) => { const id = parseInt(btn.dataset.id); const srv = services.find(s=>s.id===id); openServiceModal(srv); }));
+      document.querySelectorAll('.addServiceBooking').forEach(btn => btn.addEventListener('click', (e) => { const id = parseInt(btn.dataset.id); const srv = services.find(s=>s.id===id); addToBooking(srv); showToast('Added to booking list'); }));
+    }
+
+    function openServiceModal(service) {
+      activeService = service;
+      document.getElementById('modalTitle').innerText = service.name;
+      document.getElementById('modalPrice').innerHTML = `$${service.price} • ${service.category}`;
+      document.getElementById('modalDesc').innerText = service.desc;
+      document.getElementById('modalBenefits').innerHTML = `<i class="fas fa-star text-teal-600"></i> Benefits: ${service.benefits}`;
+      document.getElementById('serviceModal').classList.remove('hidden');
+    }
+    function showToast(msg) { const toast = document.createElement('div'); toast.innerText = msg; toast.className='fixed bottom-28 left-1/2 transform -translate-x-1/2 bg-teal-800 text-white px-5 py-2 rounded-full z-50 text-sm shadow-lg'; document.body.appendChild(toast); setTimeout(()=>toast.remove(),2000); }
+
+    // Filter event
+    document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click',()=>{ document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('bg-teal-700','text-white','border-none')); btn.classList.add('bg-teal-700','text-white'); currentFilter = btn.dataset.filter; renderServices(); }); });
+    
+    // Countdown timer
+    let targetDate = new Date(); targetDate.setDate(targetDate.getDate() + 3);
+    function updateCountdown(){ const diff = targetDate - new Date(); if(diff<=0){ document.getElementById('countdownTimer').innerHTML = "Expired"; return; } const days = Math.floor(diff/(1000*60*60*24)); const hrs = Math.floor((diff/(1000*60*60))%24); const mins = Math.floor((diff/60000)%60); const secs = Math.floor((diff/1000)%60); document.getElementById('countdownTimer').innerHTML = `${days}d ${hrs}h ${mins}m ${secs}s`; }
+    setInterval(updateCountdown,1000); updateCountdown();
+
+    // Booking modal + whatsapp integration
+    const modal = document.getElementById('bookingModal');
+    function openBookingModal() { modal.classList.remove('hidden'); }
+    document.getElementById('proceedToBookingBtn').addEventListener('click', openBookingModal);
+    document.getElementById('bookNowHeaderBtn').addEventListener('click', openBookingModal);
+    document.getElementById('heroCtaBtn').addEventListener('click', openBookingModal);
+    document.getElementById('finalWhatsappCta').addEventListener('click', openBookingModal);
+    document.getElementById('limitedOfferBtn').addEventListener('click',()=>{ addToBooking(services[0]); openBookingModal(); });
+    document.getElementById('closeBookingModal').addEventListener('click',()=>modal.classList.add('hidden'));
+    document.getElementById('submitBookingBtn').addEventListener('click',()=>{
+      let name = document.getElementById('bookingName').value; let wa = document.getElementById('bookingWhatsapp').value; let issue = document.getElementById('bookingIssue').value; let time = document.getElementById('bookingTime').value;
+      if(!name||!wa){ alert('Please enter name & WhatsApp'); return; }
+      let total = bookingList.reduce((sum,i)=>sum+i.price,0);
+      let servicesText = bookingList.map(i=>`- ${i.name} ($${i.price})`).join('%0A');
+      let msg = `🕊️ *Healing Session Request*%0A👤 Name: ${name}%0A📞 WhatsApp: ${wa}%0A📝 Issue: ${issue}%0A⏰ Preferred Time: ${time}%0A📋 Selected Services:%0A${servicesText}%0A💰 Total: $${total}%0A✨ Request from Noor Healing Studio.`;
+      window.open(`https://wa.me/923140607452?text=${msg}`,'_blank');
+      modal.classList.add('hidden');
+    });
+    document.getElementById('modalAddToBooking').addEventListener('click',()=>{ if(activeService) addToBooking(activeService); document.getElementById('serviceModal').classList.add('hidden'); });
+    document.getElementById('modalBookNow').addEventListener('click',()=>{ if(activeService){ addToBooking(activeService); openBookingModal(); } document.getElementById('serviceModal').classList.add('hidden'); });
+    document.getElementById('closeServiceModal').addEventListener('click',()=>document.getElementById('serviceModal').classList.add('hidden'));
+    
+    // AI Affirmation
+    const affirmations = ["I am worthy of divine healing.", "Every breath fills me with light.", "My energy flows with peace.", "Healing is my birthright.", "I release all that no longer serves me."];
+    document.getElementById('generateAffirmationBtn').addEventListener('click',()=>{ let rand = affirmations[Math.floor(Math.random()*affirmations.length)]; document.getElementById('affirmationText').innerText = rand; });
+    
+    // CHATBOT simple AI
+    const chatModalDiv = document.getElementById('chatModal'); const chatMsgs = document.getElementById('chatMessages');
+    document.getElementById('openChatBtn').addEventListener('click',()=>chatModalDiv.classList.toggle('hidden'));
+    document.getElementById('closeChatBtn').addEventListener('click',()=>chatModalDiv.classList.add('hidden'));
+    function botReply(msg){ const lower = msg.toLowerCase(); if(lower.includes('heal')||lower.includes('energy')) return "Energy healing works remotely, balancing your chakras and aura. Would you like to book a session?"; if(lower.includes('islamic')) return "Our Islamic healing includes Quranic recitations, Ruqyah, and spiritual guidance."; return "I'm Noor AI. Ask about remote healing, digital products, or booking! 🌙"; }
+    document.getElementById('sendChatBtn').addEventListener('click',()=>{ const inp = document.getElementById('chatInput'); const text = inp.value.trim(); if(!text) return; chatMsgs.innerHTML += `<div class="bg-gray-100 p-2 rounded-lg">You: ${text}</div>`; setTimeout(()=>{ chatMsgs.innerHTML += `<div class="bg-teal-100 p-2 rounded-lg mt-1">Noor AI: ${botReply(text)}</div>`; chatMsgs.scrollTop = chatMsgs.scrollHeight; },100); inp.value=''; });
+    
+    // Intersection Observer fade-up
+    const faders = document.querySelectorAll('.fade-up'); const observer = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.1}); faders.forEach(el=>observer.observe(el));
+    // FAQ accordion
+    document.querySelectorAll('.faq-question').forEach(btn=>{ btn.addEventListener('click',()=>{ const ans = btn.nextElementSibling; ans.classList.toggle('open'); const icon = btn.querySelector('i'); if(icon) icon.classList.toggle('fa-chevron-up'); }); });
+    renderServices(); renderBookingSidebar();
+  </script>
+</body>
+</html>
